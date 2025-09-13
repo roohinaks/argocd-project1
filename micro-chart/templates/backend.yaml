@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: micro-backend
+  lables:
+   api: {{ .Values.server}}
+spec:
+  selector:
+    matchLabels:
+      app: micro-backend  
+  replicas: {{ .Values.num2 }}    
+  template:
+    metadata:
+      labels:
+        app: micro-backend
+    spec:
+      containers:
+      - name: micro-backend
+        image: docker.io/roohinaks/micro-backend
+        ports:
+        - containerPort: 8000
+        env:
+        - name: MONGO_HOST
+          value: mongo.micro.svc.cluster.local:27017
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: micro-backend
+spec:
+  selector:
+    app: micro-backend
+  ports:
+  - port: 80
+    targetPort: 8000
+
