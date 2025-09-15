@@ -18,7 +18,7 @@ spec:
         - containerPort: 9000
         env:
         - name: BACKEND_URL
-          value: http://micro-backend.micro.svc.cluster.local:80
+          value: http://micro-backend.{{ .Release.Namespace }}.svc.cluster.local:80
 ---
 
 apiVersion: v1
