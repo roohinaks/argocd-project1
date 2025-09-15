@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: micro-backend
-  lables:
-   api: {{ .Values.server}}
 spec:
   selector:
     matchLabels:

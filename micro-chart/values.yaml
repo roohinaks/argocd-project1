@@ -1,4 +1,4 @@
 num: "2"
-server: backend-server
+# server: backend-server
 num2: "2"
-ns: argo-project
+# ns: argo-project

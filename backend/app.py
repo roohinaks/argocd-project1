@@ -27,7 +27,7 @@ def api():
 @app.route('/api/add/<name>')
 def add(name):
     coll.insert_one({'value': name})
-    return jsonify({'message': 'Added'})
+    return jsonify({'message': f'{name} Added'})
 
 if __name__ == '__main__':
     app.run(debug=True, port=PORT, host='0.0.0.0')
